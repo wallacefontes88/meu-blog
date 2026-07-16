@@ -1,0 +1,1 @@
+{\n  \"extends\": \"config:base\",\n  \"schedule\": [\"weekly\"],\n  \"automerge\": false\n}\n
