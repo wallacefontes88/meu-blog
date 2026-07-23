@@ -1,157 +1,266 @@
-# 📝 Meu Blog - API com Express, Prisma e TypeScript
+# 🚀 Meu Blog API
 
-Uma aplicação de blog com arquitetura de domínio, desenvolvida com Express, Prisma e TypeScript.
+API REST para gerenciamento de posts, construída com **Express.js**, **TypeScript**, **Prisma ORM** e **SQLite**, utilizando arquitetura em camadas baseada em **Domain-Driven Design (DDD)**.
 
-## 🚀 Setup Rápido
+---
 
-### 1. Clone o repositório
+# ✨ Recursos
+
+- ✅ Criar posts
+- ✅ Publicar posts
+- ✅ Adicionar revisões
+- ✅ Arquivar posts
+- ✅ Buscar posts
+- ✅ Health Check
+- ✅ Arquitetura DDD
+- ✅ Domain Events
+- ✅ Result Pattern
+- ✅ Prisma ORM
+- ✅ TypeScript
+
+---
+
+# 🛠 Tecnologias
+
+- Node.js
+- Express
+- TypeScript
+- Prisma ORM
+- SQLite
+- Domain-Driven Design (DDD)
+
+---
+
+# 📁 Estrutura
+
+```
+src/
+ ├── domain/
+ ├── application/
+ ├── infrastructure/
+ ├── presentation/
+ └── app.ts
+
+prisma/
+ └── schema.prisma
+```
+
+---
+
+# ⚙ Instalação
+
+Clone o projeto
 
 ```bash
 git clone https://github.com/wallacefontes88/meu-blog.git
+```
+
+Entre na pasta
+
+```bash
 cd meu-blog
 ```
 
-### 2. Instale as dependências
+Instale as dependências
 
 ```bash
 npm install
 ```
 
-### 3. Configure o banco de dados
+Configure o banco
 
 ```bash
 npm run prisma:migrate
 ```
 
-### 4. Inicie o servidor
+Execute
 
 ```bash
 npm run dev
 ```
 
-O servidor estará rodando em `http://localhost:3000`
+Servidor
 
-## 📚 Endpoints da API
+```
+http://localhost:3000
+```
 
-### Criar um Post
+---
+
+# 🔑 Variáveis de Ambiente
+
+Crie um arquivo `.env`
+
+```env
+DATABASE_URL="file:./dev.db"
+
+PORT=3000
+
+NODE_ENV=development
+```
+
+---
+
+# 📚 Endpoints
+
+## Health
+
+```
+GET /health
+```
+
+Resposta
+
+```json
+{
+  "status":"ok"
+}
+```
+
+---
+
+## Criar Post
+
+```
+POST /posts
+```
+
+Body
+
+```json
+{
+  "postId":"post-1",
+  "authorId":"auth-1",
+  "title":"Meu Primeiro Post",
+  "slug":"meu-primeiro-post",
+  "blocks":[
+      "Olá Mundo!"
+  ]
+}
+```
+
+Resposta
+
+**201 Created**
+
+---
+
+## Buscar Post
+
+```
+GET /posts/{id}
+```
+
+Resposta
+
+```json
+{
+  "id":"post-1",
+  "title":"Meu Primeiro Post",
+  "status":"draft"
+}
+```
+
+---
+
+## Publicar
+
+```
+POST /posts/{id}/publish
+```
+
+---
+
+## Revisão
+
+```
+POST /posts/{id}/revisions
+```
+
+---
+
+## Arquivar
+
+```
+POST /posts/{id}/archive
+```
+
+---
+
+# 📦 Scripts
 
 ```bash
-curl -X POST http://localhost:3000/posts \
-  -H "Content-Type: application/json" \
-  -d '{
-    "postId": "post-1",
-    "authorId": "auth-1",
-    "title": "Meu Primeiro Post",
-    "slug": "meu-primeiro-post",
-    "blocks": ["Olá mundo!"]
-  }'
+npm run dev
+
+npm run build
+
+npm start
+
+npm run prisma:migrate
+
+npm run prisma:studio
 ```
 
-### Publicar um Post
+---
 
-```bash
-curl -X POST http://localhost:3000/posts/post-1/publish
-```
-
-### Adicionar Revisão
-
-```bash
-curl -X POST http://localhost:3000/posts/post-1/revisions \
-  -H "Content-Type: application/json" \
-  -d '{
-    "revisionId": "rev-1",
-    "authorId": "auth-1",
-    "title": "Título Atualizado",
-    "slug": "titulo-atualizado",
-    "blocks": ["Conteúdo atualizado"]
-  }'
-```
-
-### Arquivar um Post
-
-```bash
-curl -X POST http://localhost:3000/posts/post-1/archive
-```
-
-### Buscar um Post
-
-```bash
-curl http://localhost:3000/posts/post-1
-```
-
-### Health Check
-
-```bash
-curl http://localhost:3000/health
-```
-
-## 📁 Estrutura do Projeto
+# 📊 Arquitetura
 
 ```
-meu-blog/
-├── src/
-│   ├── domain/              # Modelos de domínio
-│   │   ├── Result.ts
-│   │   ├── BlogPost.ts
-│   │   ├── Revision.ts
-│   │   ├── DomainEvent.ts
-│   │   ├── BlogPostId.ts
-│   │   ├── RevisionId.ts
-│   │   ├── AuthorId.ts
-│   │   ├── Slug.ts
-│   │   ├── Status.ts
-│   │   └── Block.ts
-│   ├── application/         # Use Cases
-│   │   ├── CreatePost.ts
-│   │   ├── PublishPost.ts
-│   │   ├── AddRevision.ts
-│   │   └── ArchivePost.ts
-│   ├── infrastructure/      # Implementações
-│   │   ├── PrismaRepository.ts
-│   │   └── SimpleEventBus.ts
-│   ├── presentation/        # Rotas e Controllers
-│   │   └── routes.ts
-│   └── app.ts              # Entrada da aplicação
-├── prisma/
-│   └── schema.prisma       # Schema do banco de dados
-├── dist/                    # Código compilado
-├── package.json
-├── tsconfig.json
-├── .env.example
-├── .gitignore
-└── README.md
+Cliente
+
+↓
+
+Express Routes
+
+↓
+
+Controllers
+
+↓
+
+Use Cases
+
+↓
+
+Domain
+
+↓
+
+Repository (Prisma)
+
+↓
+
+SQLite
 ```
 
-## 🛠️ Scripts Disponíveis
+---
 
-- `npm run dev` - Inicia o servidor em modo desenvolvimento
-- `npm run build` - Compila o TypeScript para JavaScript
-- `npm start` - Inicia o servidor em produção
-- `npm run prisma:migrate` - Executa as migrações do banco de dados
-- `npm run prisma:studio` - Abre o Prisma Studio para visualizar dados
+# 🚀 Roadmap
 
-## 📋 Funcionalidades
+- Autenticação JWT
+- Refresh Token
+- Swagger
+- Docker
+- PostgreSQL
+- Testes Unitários
+- Testes de Integração
+- GitHub Actions
+- Deploy Automático
+- Logs estruturados
+- Cache Redis
 
-✅ Criar posts em rascunho
-✅ Publicar posts
-✅ Adicionar revisões aos posts
-✅ Arquivar posts
-✅ Recuperar informações de posts
-✅ Arquitetura em camadas (Domain-Driven Design)
-✅ Tratamento de erros com Result type
-✅ Domain Events para comunicação entre agregados
+---
 
-## 🔧 Tecnologias
-
-- **Express** - Framework web
-- **Prisma** - ORM para Node.js
-- **TypeScript** - Linguagem tipada
-- **SQLite** - Banco de dados (desenvolvimento)
-
-## 📝 Licença
+# 📄 Licença
 
 ISC
 
-## 👤 Autor
+---
 
-wallacefontes88
+# 👤 Autor
+
+**Wallace Fontes**
+
+GitHub
+
+https://github.com/wallacefontes88
